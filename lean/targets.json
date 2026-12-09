@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175943-F071-Joining-leaf-support-vertices-multiplies-domination-polynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$, $\\mathcal D(G)=\\{S\\subseteq V(G):N_G[S]=V(G)\\}$ is the set of dominating sets and $D(G,x)=\\sum_{S\\in\\mathcal D(G)}x^{|S|}\\in\\mathbb Z[x]$. Let $H_1,\\dots,H_r$ be finite simple graphs with pairwise disjoint vertex sets, with vertices $v_i,w_i\\in V(H_i)$ such that $N_{H_i}(w_i)=\\{v_i\\}$ (so $w_i$ is a leaf with unique neighbour $v_i$). Let $F$ be any simple graph on $\\{1,\\dots,r\\}$, and let $J_F$ be the disjoint union of the $H_i$ together with the extra edges $v_iv_j$ for every edge $ij$ of $F$. Then $\\mathcal D(J_F)=\\{S_1\\cup\\dots\\cup S_r:S_i\\in\\mathcal D(H_i)\\}$ and $D(J_F,x)=\\prod_{i=1}^rD(H_i,x)$. If every $H_i$ and $F$ are connected, then $J_F$ is connected. (The Lean version allows $r=0$, where the first two statements hold trivially and the connectedness clause is vacuous.)",
+          "title": "Joining leaf-support vertices multiplies domination polynomials",
+          "value": "Adding edges between graphs usually changes the domination polynomial in a complicated way, but here the added edges are irrelevant for domination. This lemma is the engine of every construction in the note: it turns one graph with domination root $-4$ into connected graphs of unbounded order while preserving the root.\n\nThe proof is a direct restriction/union bijection. Because each $w_i$ is a leaf whose only neighbour is $v_i$, the vertex $w_i$ can only be dominated from inside $H_i$, so the added edges $v_iv_j$ never dominate a vertex that is not already dominated inside its own copy. Hence $S$ dominates $J_F$ exactly when each restriction $S\\cap V(H_i)$ dominates $H_i$. Counting sets by size gives the product formula, and connectedness of $J_F$ follows from that of the $H_i$ and $F$."
+        },
+        "zh": {
+          "statement": "对有限简单图 $G$,$\\mathcal D(G)=\\{S\\subseteq V(G):N_G[S]=V(G)\\}$ 为控制集全体,控制多项式 $D(G,x)=\\sum_{S\\in\\mathcal D(G)}x^{|S|}\\in\\mathbb Z[x]$。设 $H_1,\\dots,H_r$ 为顶点集两两不交的有限简单图,$v_i,w_i\\in V(H_i)$ 满足 $N_{H_i}(w_i)=\\{v_i\\}$(即 $w_i$ 是叶子,唯一邻点为 $v_i$)。设 $F$ 为 $\\{1,\\dots,r\\}$ 上任意简单图,$J_F$ 为各 $H_i$ 的不交并再对 $F$ 的每条边 $ij$ 添加边 $v_iv_j$ 所得之图。则 $\\mathcal D(J_F)=\\{S_1\\cup\\dots\\cup S_r:S_i\\in\\mathcal D(H_i)\\}$,且 $D(J_F,x)=\\prod_{i=1}^rD(H_i,x)$。若每个 $H_i$ 与 $F$ 都连通,则 $J_F$ 连通。(Lean 版本允许 $r=0$,此时前两个结论平凡成立,连通性条款为空真。)",
+          "title": "连接叶子支撑点使控制多项式相乘",
+          "value": "在图之间添加边通常会以复杂方式改变控制多项式,但这里添加的边对控制而言是无关的。该引理是本文所有构造的引擎:它把一个控制根为 $-4$ 的图变成阶数无界的连通图,并保持该根。\n\n证明是直接的限制/并集双射。由于每个 $w_i$ 是以 $v_i$ 为唯一邻点的叶子,$w_i$ 只能由 $H_i$ 内部控制,因此新增边 $v_iv_j$ 不会控制任何在其自身副本内尚未被控制的顶点。所以 $S$ 控制 $J_F$ 当且仅当每个限制 $S\\cap V(H_i)$ 控制 $H_i$。按集合大小计数即得乘积公式,$J_F$ 的连通性由各 $H_i$ 与 $F$ 的连通性得出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 2774..3044 sha256 90a44f047231d10df12bf259c726e242acf59633da0c04b75b960c814fc8cef5; quote_2: bytes 3080..3250 sha256 92b282780791b882d9d2abdfa4330a2cee6c89ab45865f24cf18f42cf0610200",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23919065\", \"current_version\": 1, \"doi\": \"10.5281/zenodo.23919066\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 13887, \"sha256\": \"f2df6166ecbd33f1e983477f29f1f13293da93692a1125a90c6c96b8724ae935\", \"url\": \"/api/v1/collected-papers/alikhani-griswold-2026-connected-minus-four-family/files/source?version=1\"}, \"work\": \"alikhani-griswold-2026-connected-minus-four-family\"}",
+        "revision": "6120dfa29e7726284f4f0c41f7ebb95a3d0e1804",
+        "sha256": "8b7647dfc0ec5ae11653c7e71edef2a53a37c2454e5b16946fdb020f9eb901c6"
+      },
+      "state": "preparing",
+      "target_digest": "a6901507e429ffd274a1ca952d7c0a59e4efc4ad55cd9cdf7ba2a13002543145"
+    }
+  }
 }
